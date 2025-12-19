@@ -1,0 +1,162 @@
+{% comment %}
+  LUXE Home Page Section
+  Contains the hero, categories, products, and newsletter sections.
+{% endcomment %}
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+  </div>
+
+  <div class="hero-content">
+    <span class="hero-badge">{{ section.settings.hero_badge }}</span>
+    <h1 class="hero-title">{{ section.settings.hero_title }}</h1>
+    <p class="hero-subtitle">{{ section.settings.hero_subtitle }}</p>
+    <div class="hero-actions">
+      <a href="#trending" class="btn btn-primary">{{ section.settings.hero_primary_btn }}</a>
+      <a href="#categories" class="btn btn-secondary">{{ section.settings.hero_secondary_btn }}</a>
+    </div>
+  </div>
+</section>
+
+<!-- Categories Section -->
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Shop</span>
+      <h2 class="section-title">Browse Categories</h2>
+      <p class="section-desc">Find exactly what you're looking for.</p>
+    </div>
+
+    <div class="categories-grid">
+      {% for collection in collections limit: 4 %}
+        <div class="category-card" data-category="{{ collection.handle }}">
+          <h3 class="category-title">{{ collection.title }}</h3>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Trending Products Section -->
+<section class="section" id="trending">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Featured</span>
+      <h2 class="section-title">Best Sellers</h2>
+      <p class="section-desc">Top picks from our customers.</p>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+      {% comment %} 
+        For now, this remains dynamic via luxe-app.js. 
+        In a full migration, we would use Liquid to render these.
+      {% endcomment %}
+      <!-- Products will be loaded dynamically -->
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🚚</span>
+        <h3 class="feature-title">Free Shipping</h3>
+        <p class="feature-desc">Free delivery on orders over $50. Fast and reliable worldwide shipping.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">🔒</span>
+        <h3 class="feature-title">Secure Payment</h3>
+        <p class="feature-desc">Your payment information is safe with our encrypted checkout system.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">↩️</span>
+        <h3 class="feature-title">Easy Returns</h3>
+        <p class="feature-desc">30-day hassle-free returns. No questions asked, full refund guaranteed.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">💬</span>
+        <h3 class="feature-title">24/7 Support</h3>
+        <p class="feature-desc">Our friendly support team is here to help you anytime, anywhere.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter Section -->
+<section class="section" id="newsletter">
+  <div class="container">
+    <div class="newsletter">
+      <div class="newsletter-content">
+        <h2 class="newsletter-title">{{ section.settings.newsletter_title }}</h2>
+        <p class="newsletter-desc">{{ section.settings.newsletter_desc }}</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" class="newsletter-input" placeholder="Your email" required>
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "LUXE Home Page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "hero_badge",
+      "label": "Hero Badge",
+      "default": "Free shipping on orders $50+"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Hero Title",
+      "default": "Your Space, Elevated."
+    },
+    {
+      "type": "textarea",
+      "id": "hero_subtitle",
+      "label": "Hero Subtitle",
+      "default": "Handpicked essentials for modern living. Quality products, honest prices, fast delivery."
+    },
+    {
+      "type": "text",
+      "id": "hero_primary_btn",
+      "label": "Primary Button Text",
+      "default": "Shop Best Sellers"
+    },
+    {
+      "type": "text",
+      "id": "hero_secondary_btn",
+      "label": "Secondary Button Text",
+      "default": "Browse All"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_title",
+      "label": "Newsletter Title",
+      "default": "Get 10% Off Your First Order"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_desc",
+      "label": "Newsletter Description",
+      "default": "Join our list for exclusive deals and new product drops."
+    }
+  ],
+  "presets": [
+    {
+      "name": "LUXE Home Page"
+    }
+  ]
+}
+{% endschema %}
